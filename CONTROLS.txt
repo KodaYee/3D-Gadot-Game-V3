@@ -1,0 +1,17 @@
+CONTROLS            KEYBOARD / MOUSE              CONTROLLER
+Move                WASD                          Left stick
+  walk / jog        Ctrl held = walk, else jog    stick halfway = walk, full = jog
+  run toggle        tap Shift                     tap L3   (then halfway = jog, full = run)
+Camera              Mouse                         Right stick
+Jump                Space (hold + release = charge jump, press in air = double jump)   A
+Dash / air dash     Direction + Right mouse       R1 (or B)
+FLOW                HOLD Shift while moving       HOLD L3   (hold time: InputComponent > Flow Hold Time)
+  steer / exit      A / D to steer, tap Shift     left/right stick, tap L3
+Lock-on             Q   (mouse wheel = switch)    R3
+Blades out / in     Middle mouse                  Y
+Attack              Left mouse                    X
+  ground tap = slash combo | run + tap = stab | air tap = spin | air hold = plunge
+  in Flow: tap = flow attack | hold = charge, release = boost
+Launcher            F  (then hold F again ~5s = dual)   L1
+  fire              Left mouse                    X
+Debug               H hurt 10, J heal 10, F1 toggle this panel

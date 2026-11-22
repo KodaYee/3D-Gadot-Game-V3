@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy/enemy.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://scripts/health_component.gd" id="2_health"]
+[ext_resource type="Script" path="res://scripts/hurtbox_component.gd" id="3_hurt"]
+[ext_resource type="Script" path="res://scripts/enemy/health_bar_3d.gd" id="4_bar"]
+[ext_resource type="Script" path="res://scripts/enemy/state_machine.gd" id="5_sm"]
+[ext_resource type="Script" path="res://scripts/enemy/enemy_idle_state.gd" id="6_idle"]
+[ext_resource type="Script" path="res://scripts/enemy/enemy_roam_state.gd" id="7_roam"]
+[ext_resource type="Script" path="res://scripts/enemy/enemy_chase_state.gd" id="8_chase"]
+[ext_resource type="Script" path="res://scripts/enemy/enemy_attack_state.gd" id="9_attack"]
+
+[node name="Enemy" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_enemy")
+
+[node name="BodyShape" type="CollisionShape3D" parent="."]
+unique_name_in_owner = true
+
+[node name="BodyMesh" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+
+[node name="HealthComponent" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("2_health")
+
+[node name="HurtboxComponent" type="Area3D" parent="."]
+unique_name_in_owner = true
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("3_hurt")
+
+[node name="HurtboxShape" type="CollisionShape3D" parent="HurtboxComponent"]
+unique_name_in_owner = true
+
+[node name="HealthBar" type="Node3D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("4_bar")
+
+[node name="StateMachine" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("5_sm")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("6_idle")
+
+[node name="Roam" type="Node" parent="StateMachine"]
+script = ExtResource("7_roam")
+
+[node name="Chase" type="Node" parent="StateMachine"]
+script = ExtResource("8_chase")
+
+[node name="Attack" type="Node" parent="StateMachine"]
+script = ExtResource("9_attack")

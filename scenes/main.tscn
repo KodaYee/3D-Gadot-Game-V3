@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://d06inskn8tgpm"]
+
+[ext_resource type="Texture2D" uid="uid://bpba60oetkp42" path="res://Assets/sky/qwantani_moon_noon_puresky_4k.hdr" id="1_0wfyh"]
+[ext_resource type="Script" uid="uid://bncafcchfy6eu" path="res://tools/world_streamer.gd" id="1_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://nudwnypiad2g" path="res://Characters/P/Player.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" path="res://Enemies/Enemy.tscn" id="3_sugp2"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_sugp2"]
+panorama = ExtResource("1_0wfyh")
+
+[sub_resource type="Sky" id="Sky_i0orf"]
+sky_material = SubResource("PanoramaSkyMaterial_sugp2")
+
+[sub_resource type="Environment" id="Environment_o5qli"]
+background_mode = 2
+sky = SubResource("Sky_i0orf")
+
+[node name="Node3D" type="Node3D" unique_id=859768517]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=664465982]
+environment = SubResource("Environment_o5qli")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1772543099]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6, 109.5, 0)
+light_color = Color(0.92612714, 0.99249274, 0.81405586, 1)
+shadow_enabled = true
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=947305389]
+use_collision = true
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=1852546347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+radius = 101.0
+height = 0.2
+sides = 20
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="CSGCombiner3D" unique_id=1025113319]
+radius = 100.0
+radial_segments = 20
+rings = 20
+
+[node name="CSGSphere3D2" type="CSGSphere3D" parent="CSGCombiner3D/CSGSphere3D" unique_id=836817552]
+operation = 2
+radius = 99.0
+radial_segments = 20
+rings = 20
+
+[node name="Enemy" parent="." unique_id=116732730 instance=ExtResource("3_sugp2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 8)
+enemy_size = 0
+
+[node name="Enemy2" parent="." unique_id=1556319742 instance=ExtResource("3_sugp2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 0, 7.9000006)
+
+[node name="Enemy3" parent="." unique_id=405050510 instance=ExtResource("3_sugp2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8.3)
+enemy_size = 2
+
+[node name="Enemy4" parent="." unique_id=973713132 instance=ExtResource("3_sugp2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.2, 0, 8.2)
+enemy_size = 3
+
+[node name="Player" parent="." unique_id=847380662 instance=ExtResource("1_o5qli")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.6, -3.8999999)
+
+[node name="Node" type="Node" parent="." unique_id=455023922]
+
+[node name="WorldStreamer" type="Node" parent="Node" unique_id=712982479]
+script = ExtResource("1_jyhfs")
+metadata/_custom_type_script = "uid://bncafcchfy6eu"
